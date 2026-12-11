@@ -1,0 +1,18 @@
+{% extends "app/base.html" %}
+
+{% block title %}{{ fclass.title }}{% endblock title %}
+
+{% block content %}
+    <a href="{% url 'main' %}">← назад к расписанию</a>
+    <h1>{{ fclass.title }}</h1>
+    <p>{{ fclass.category }}</p>
+    <p>{{ fclass.trainer_name }}</p>
+    <p>{{ fclass.start }}</p>
+    <p>{{ spots }}</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit">Записаться</button>
+    </form>
+    <p>{{ error }}</p>
+{% endblock content %}

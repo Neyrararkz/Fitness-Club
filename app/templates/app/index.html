@@ -1,0 +1,27 @@
+{% extends "app/base.html" %}
+
+{% block title %}Расписание тренировок{% endblock title %}
+
+{% block content %}
+    <form method="get">
+        <input type="text" id="search" name ="text" value="{{ search_text}}">
+        <button type="submit">Поиск</button>
+        <select name="category" onchange="this.form.submit()">
+            <option value="all">Все</option>
+            <option value="yoga" {% if category_selected == "yoga" %}selected{% endif %}>Йога</option>
+            <option value="pilates" {% if category_selected == "pilates" %}selected{% endif %}>Пилатес</option>
+            <option value="stretching" {% if category_selected == "stretching" %}selected{% endif %}>Растяжка</option>
+        </select>
+        <button><a href="{% url 'main' %}">Сбросить фильтры</a></button>
+    </form>
+    <p>Найдено тренировок: {{ stats.count }}</p>
+    <p>Всего свободных мест: {{ stats.spots_sum }}</p>
+    <p>Среднее значение свободных мест на тренировку: {{ stats.spots_avg }}</p>
+    {% for class in classes %}
+        <p>{{ class.title}}</p>
+        <p>активных записей: {{ class.actives_count }}</p>
+        <a href="{% url 'class_detail' class.id class.slug %}"><button>Подробнее</button></a>
+    {% empty %}
+        <p>Тренировки не найдены</p>
+    {% endfor %}
+{% endblock content %}

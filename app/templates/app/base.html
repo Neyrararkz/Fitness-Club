@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Фитнес-клуб{% endblock title %}</title>
+</head>
+{% if user.is_authenticated %}
+    <p>Здравствуйте, {{ user.username }}</p>
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type=submit>Выход</button>
+    </form>
+{% else %}
+    <p>Вы вошли, как гость</p>
+    <a href="{% url 'register' %}">Регистрация</a>
+    <a href="{% url 'login' %}">Вход</a>
+{% endif %}
+<body>
+    {% block content %}{% endblock content %}
+</body>
+</html>
